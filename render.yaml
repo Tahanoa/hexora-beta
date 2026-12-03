@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: hexora-beta
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: RENDER_POSTGRES_URL
+        fromDatabase:
+          name: hexora-beta-db
+          property: connectionString
+      - key: DATABASE_USERNAME
+        fromDatabase:
+          name: hexora-beta-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: hexora-beta-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PAYMENT_ENCRYPTION_KEY
+        generateValue: true
+
+databases:
+  - name: hexora-beta-db
+    databaseName: hexora
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "16"
+    ipAllowList: []
