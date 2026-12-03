@@ -309,3 +309,45 @@ html[dir=ltr] .hx-carousel-track>article.is-after{transform:perspective(1100px) 
 .projects-page .hx-projects-v3 .hx-project-skeleton{grid-column:span 4;height:270px}.projects-page .hx-projects-v3 .hx-project-skeleton:first-child{grid-column:span 7;height:570px}
 @media(max-width:900px){.projects-page .hx-projects-v3 .hx-projects-heading{grid-template-columns:1fr}.projects-page .hx-projects-v3 .hx-projects-stats{justify-content:flex-start}.projects-page .hx-projects-v3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.projects-page #projects .hx-project-card-v3,.projects-page #projects .hx-project-card-v3:nth-child(1),.projects-page #projects .hx-project-card-v3:nth-child(2),.projects-page #projects .hx-project-card-v3:nth-child(3),.projects-page #projects .hx-project-card-v3:nth-child(4){grid-column:span 1;grid-row:auto}.projects-page .hx-project-card-v3 .project-media,.projects-page #projects .hx-project-card-v3:nth-child(1) .project-media{aspect-ratio:4/3}.projects-page .hx-project-card-v3 .project-overlay{position:relative;inset:auto;padding:22px 22px 20px;opacity:1!important;transform:none!important;pointer-events:auto!important;background:linear-gradient(145deg,#123a27,#0c2419);backdrop-filter:none;-webkit-backdrop-filter:none}.projects-page .hx-project-card-v3 .project-overlay p{-webkit-line-clamp:3}.projects-page .hx-projects-v3 .hx-projects-toolbar{align-items:stretch;flex-direction:column}.projects-page .hx-projects-v3 .hx-project-search{width:100%}}
 @media(max-width:560px){.projects-page .hx-projects-v3{padding:32px 0 70px}.projects-page .hx-projects-v3-shell{width:min(100% - 26px,1240px)}.projects-page .hx-projects-v3 .hx-projects-heading h1{font-size:clamp(2.25rem,13vw,3.8rem)}.projects-page .hx-projects-v3-grid{grid-template-columns:1fr;gap:15px}.projects-page .hx-project-card-v3 .project-media,.projects-page #projects .hx-project-card-v3:nth-child(1) .project-media{aspect-ratio:4/3}.projects-page .hx-project-card-v3 .project-overlay{padding:20px 18px 17px}.projects-page .hx-project-card-v3 .project-overlay h3{font-size:1.1rem}.projects-page .hx-project-card-v3 .project-overlay p{font-size:.76rem;line-height:1.75}.projects-page .hx-project-card-v3 .project-overlay .links{gap:8px;margin-top:12px}.projects-page .hx-project-card-v3 .project-overlay .links a{font-size:.7rem}.projects-page .hx-projects-v3 .hx-project-skeleton,.projects-page .hx-projects-v3 .hx-project-skeleton:first-child{grid-column:span 1;height:280px}}
+
+/* Keep the homepage carousel controls and service previews compact on phones. */
+@media (max-width: 760px) {
+  .hx-carousel .hx-carousel-track {padding-block-end: 20px; touch-action: pan-x pan-y;}
+  .hx-carousel-controls {gap: 7px;}
+  .hx-carousel-controls > button {width: 36px; height: 36px; background: transparent; box-shadow: none; font-size: .75rem;}
+  .hx-dots {gap: 5px;}
+  .hx-dots button {width: 6px; height: 6px;}
+  .hx-dots button.active {width: 14px; box-shadow: none;}
+  .hx-position {min-width: 32px; font-size: .7rem;}
+  .hx-svc-home-list {gap: 15px;}
+  #services .hx-svc-home-list .hx-svc-card-copy {padding: 15px;}
+  #services .hx-svc-home-list .hx-svc-card-copy > p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  #services .hx-svc-home-list .hx-svc-cover {aspect-ratio: 3 / 1;}
+  body.sv-page .sv-hero {gap: 20px; padding-block-end: 24px;}
+  body.sv-page .sv-hero h1 {font-size: clamp(38px, 12vw, 54px);}
+  body.sv-page .sv-build {display: none;}
+  body.sv-page .sv-catalog {padding-top: 18px;}
+  body.sv-page .sv-service {gap: 12px; padding-block: 20px;}
+  body.sv-page .sv-service-cover img {height: clamp(116px, 25vw, 165px);}
+  body.sv-page .sv-service .sv-outputs {display: none;}
+  body.sv-page .sv-service-name h3 {font-size: 20px;}
+  body.sv-page .sv-next {margin-top: 24px; padding: 18px;}
+  body.sd-page .sd-hero {gap: 16px; padding-bottom: 20px;}
+  body.sd-page .sd-hero-copy h1 {font-size: clamp(24px, 6.8vw, 34px); line-height: 1.55;}
+  body.sd-page .sd-brief {padding: 15px;}
+  body.sd-page .sd-cover {margin-block: 20px;}
+}
+@media (max-width: 1199px) {
+  .public-header.nav .nav-actions :is(#menuBtn, #langBtn) {border: 0; box-shadow: none;}
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .hx-hero .hx-stage {touch-action: pan-y pinch-zoom;}
+  .hx-hero .hx-stage :is(.hx-particles, .hx-highlight) {display: none;}
+  .hx-hero .hx-stage :is(.hx-glow, .hx-orbit-second, .hx-float, .hx-solid) {animation: none;}
+  .hx-hero .hx-stage .hx-solid {transform: rotateY(-12deg) rotateX(2deg);}
+}
