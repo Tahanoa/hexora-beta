@@ -9,7 +9,8 @@ const iconMarkup=value=>window.HexoraIcons?.render(value)||`<i class="${esc(icon
 const results=await Promise.allSettled(['/api/profile/public','/api/experience/public','/api/skills/public','/api/statistics/public','/api/services/public','/api/projects/public'].map(api));if(results.some(r=>r.status==='rejected'))HexoraNotify.show('error',window.HexoraI18n.tr('دریافت اطلاعات ناموفق بود. لطفاً دوباره تلاش کنید.'),{key:'biography-load'});
 const get=i=>results[i].status==='fulfilled'?results[i].value:null,profile=get(0),experiences=Array.isArray(get(1))?get(1):[],skills=Array.isArray(get(2))?get(2):[],stats=Array.isArray(get(3))?get(3):[],services=Array.isArray(get(4))?get(4):[];
 function learningJourney(value){
- const steps=String(value??'').split(/[\s,،]+/u).filter(Boolean);
+ const text=String(value??'').trim();
+ const steps=(/[\r\n]/u.test(text)?text.split(/\r?\n/u):text.split(/[\s,،]+/u)).map(step=>step.trim()).filter(Boolean);
  if(!steps.length)return '';
  const numbers=new Intl.NumberFormat(document.documentElement.lang==='en'?'en':'fa');
  return `<section class="learning-journey"><h3>${ui("مسیر یادگیری و رشد")}</h3><ol class="journey-path">${steps.map((step,index)=>`<li><span class="journey-number" aria-hidden="true">${numbers.format(index+1)}</span><span class="journey-label">${esc(step)}</span></li>`).join('')}</ol></section>`;
