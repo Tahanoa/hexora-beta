@@ -91,3 +91,57 @@
 @media(min-width:901px){.contact-workspace{grid-template-columns:minmax(240px,.8fr) minmax(0,1.6fr)}.contact-chat-panel{width:100%}}
 .contact-chat-panel{display:block;padding:0;gap:0}
 .contact-workspace .chat-socials a{max-width:100%;overflow-wrap:anywhere}
+
+/* The authenticated mobile chat is a viewport-sized workspace. */
+@media (max-width: 760px) {
+  html:has(body[data-page="contact"] .chat-app:not([hidden])) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body[data-page="contact"]:has(.chat-app:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+    height: var(--chat-viewport-height, 100dvh);
+    overflow: hidden;
+  }
+  body[data-page="contact"]:has(.chat-app:not([hidden])) > .public-header {flex: none;}
+  body[data-page="contact"]:has(.chat-app:not([hidden])) > footer,
+  .contact-workspace:has(.chat-app:not([hidden])) :is(.contact-intro, .contact-chat-panel-foot, #chatGate) {
+    display: none;
+  }
+  .contact-workspace:has(.chat-app:not([hidden])) {
+    display: flex;
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    padding: 0;
+  }
+  .contact-workspace:has(.chat-app:not([hidden])) :is(.contact-chat-panel, .chat-app, .chat-room) {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+  .contact-workspace .chat-room > :not(.chat-messages) {flex-shrink: 0;}
+  .contact-workspace .chat-room-header {padding: 8px 14px;}
+  .contact-workspace :is(.contact-room-label, .chat-room-header p) {display: none;}
+  .contact-workspace .chat-phone-settings {padding: 7px 14px;}
+  .contact-workspace .chat-messages {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y pinch-zoom;
+    padding: 12px 14px;
+  }
+  .contact-workspace .chat-composer {
+    padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+  }
+  .contact-workspace #chatText {min-height: 42px; font-size: 16px;}
+  .contact-workspace .chat-status:empty {display: none;}
+}
