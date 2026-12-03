@@ -9,4 +9,6 @@ FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=build /workspace/target/hexora-beta-1.0.0.jar /app/hexora.jar
 USER 10001:10001
-ENTRYPOINT ["java", "-jar", "/app/hexora.jar"]
+# Render provides a postgres URI. JDBC takes the host and database separately
+# from the credentials, which are supplied through Spring's environment.
+CMD ["sh", "-ec", "if [ -z \"$DATABASE_URL\" ] && [ -n \"$RENDER_POSTGRES_URL\" ]; then export DATABASE_URL=\"jdbc:postgresql://${RENDER_POSTGRES_URL##*@}\"; fi; exec java -XX:MaxRAMPercentage=55.0 -jar /app/hexora.jar"]
