@@ -9,6 +9,8 @@ services:
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
+      - key: REGISTRATION_ENABLED
+        value: "true"
       - key: RENDER_POSTGRES_URL
         fromDatabase:
           name: hexora-beta-db
