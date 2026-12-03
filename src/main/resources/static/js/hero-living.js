@@ -54,15 +54,14 @@
   }
 
   function resize() {
-    if (lightweight.matches) return;
     const rect = stage.getBoundingClientRect();
     width = rect.width;
     height = rect.height;
-    const ratio = Math.min(devicePixelRatio || 1, 1.5);
+    const ratio = Math.min(devicePixelRatio || 1, lightweight.matches ? 1 : 1.5);
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     if (context) context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    points = Array.from({ length: width < 400 ? 28 : 44 }, () => ember(true));
+    points = Array.from({ length: lightweight.matches ? 20 : width < 400 ? 28 : 44 }, () => ember(true));
   }
 
   function stop() {
@@ -71,7 +70,7 @@
   }
 
   function start() {
-    if (context && !lightweight.matches && motion && visible && !document.hidden && !frame) {
+    if (context && motion && visible && !document.hidden && !frame) {
       lastTime = 0;
       frame = requestAnimationFrame(draw);
     }
@@ -79,8 +78,9 @@
 
   function draw(time) {
     frame = 0;
-    if (lightweight.matches || !motion || !visible || document.hidden || !context) return;
-    if (!lastTime || time - lastTime >= 30) {
+    if (!motion || !visible || document.hidden || !context) return;
+    const lowCost = lightweight.matches;
+    if (!lastTime || time - lastTime >= (lowCost ? 48 : 30)) {
       const delta = lastTime ? Math.min((time - lastTime) / 33, 2) : 1;
       lastTime = time;
       context.clearRect(0, 0, width, height);
@@ -99,11 +99,13 @@
         const y = point.y + point.vy * point.age + (Math.cos(angle * 0.73) - Math.cos(point.phase * 0.73)) * point.sway * 0.6;
         const fade = Math.sin(Math.PI * progress);
         const opacity = fade * fade * point.brightness;
-        const halo = context.createRadialGradient(x, y, 0, x, y, point.radius * 4.5);
-        halo.addColorStop(0, `rgba(101,255,192,${opacity * 0.28})`);
-        halo.addColorStop(1, 'rgba(0,194,110,0)');
-        context.fillStyle = halo;
-        context.fillRect(x - point.radius * 5, y - point.radius * 5, point.radius * 10, point.radius * 10);
+        if (!lowCost) {
+          const halo = context.createRadialGradient(x, y, 0, x, y, point.radius * 4.5);
+          halo.addColorStop(0, `rgba(101,255,192,${opacity * 0.28})`);
+          halo.addColorStop(1, 'rgba(0,194,110,0)');
+          context.fillStyle = halo;
+          context.fillRect(x - point.radius * 5, y - point.radius * 5, point.radius * 10, point.radius * 10);
+        }
         context.fillStyle = `rgba(190,255,222,${opacity})`;
         context.beginPath();
         context.ellipse(x, y, point.radius * 0.7, point.radius * (1 + progress * 0.5), point.phase, 0, Math.PI * 2);
