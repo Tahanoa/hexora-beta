@@ -345,33 +345,33 @@ async function uploadAvatar(input) {
     const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
     if (!allowedTypes.includes(file.type)) { showToast('error', t.invalidImage || 'فرمت تصویر نامعتبر است', ''); input.value = ''; return; }
     if (file.size > 5 * 1024 * 1024) { showToast('error', t.imageTooLarge || 'حجم تصویر باید کمتر از ۵ مگابایت باشد', ''); input.value = ''; return; }
+    const saveButton = document.getElementById('updateProfileBtn');
+    if (saveButton.disabled) { input.value = ''; return; }
+    saveButton.disabled = true;
     const avatar = document.getElementById('profileAvatar');
+    const previousAvatar = avatar.innerHTML;
     avatar.innerHTML = `<i class="fas fa-spinner fa-spin text-2xl text-[#00C26E]" aria-label="${window.HexoraI18n.tr('در حال آپلود')}"></i>`;
     try {
         const formData = new FormData(); formData.append('file', file, file.name);
         const result = await fetchAPI('/api/profile/avatar', { method: 'POST', body: formData });
         if (!result?.success || !result.data?.avatarId) throw new Error(result?.message || 'Upload failed');
         const avatarId = result.data.avatarId;
-        window.dispatchEvent(new Event('profile-avatar-updated'));
+        currentProfile.avatarId = avatarId;
+        currentProfile.profileImage = result.data.profileImage;
         const user = JSON.parse(localStorage.getItem('user') || 'null');
         if (user) { user.avatarId = avatarId; localStorage.setItem('user', JSON.stringify(user)); }
+        window.dispatchEvent(new Event('profile-avatar-updated'));
         avatar.innerHTML = `<img src="/api/media/public/${avatarId}?v=${Date.now()}" alt="${window.HexoraI18n.tr('تصویر پروفایل')}" class="w-full h-full rounded-full object-cover">`;
         showToast('success', t.avatarUploadSuccess || 'تصویر پروفایل با موفقیت آپلود شد', '');
     } catch (error) {
         console.error('Upload error:', error);
         showToast('error', t.avatarUploadError || 'خطا در آپلود تصویر', error.message || '');
-        resetAvatar();
-    } finally { input.value = ''; }
+        avatar.innerHTML = previousAvatar;
+    } finally {
+        saveButton.disabled = false;
+        input.value = '';
+    }
 }
-
-// ===== Reset Avatar =====
-function resetAvatar() {
-    const user = JSON.parse(localStorage.getItem('user'));
-    const initial = (user?.username || 'کاربر')[0].toUpperCase();
-    const avatar = document.getElementById('profileAvatar');
-    avatar.innerHTML = `<span id="avatarText" class="text-4xl font-bold">${initial}</span>`;
-}
-
 
 // ===== Password Strength =====
 document.getElementById('newPassword')?.addEventListener('input', function() {
@@ -436,6 +436,7 @@ document.getElementById('profileForm')?.addEventListener('submit', async functio
     e.preventDefault();
 
     const button = document.getElementById('updateProfileBtn');
+    if (button.disabled) return;
     const t = translations[currentLang];
 
     button.disabled = true;
@@ -453,7 +454,7 @@ document.getElementById('profileForm')?.addEventListener('submit', async functio
 
         if (result.success) {
             showToast('success', t.saveSuccess, '');
-            loadProfileData();
+            await loadProfileData();
         } else {
             showToast('error', t.saveError, window.HexoraI18n.tr(result.message) || '');
         }
