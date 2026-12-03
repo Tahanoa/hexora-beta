@@ -110,7 +110,10 @@
     display: none;
   }
   .contact-workspace:has(.chat-app:not([hidden])) {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
     flex: 1 1 0;
     min-height: 0;
     width: 100%;
