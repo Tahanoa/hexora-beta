@@ -60,7 +60,7 @@ footer a,footer a:visited{color:var(--mint);text-decoration:none;font-size:.85re
 /* Continuous skill ribbon: two equal groups, with no jump at the loop boundary. */
 .skills.skills-marquee{display:block;min-width:0}
 .skills-slider{overflow:hidden;position:relative;padding:24px 0;direction:ltr;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
-.skills-slide-track{display:flex;width:max-content;animation:skillsScroll 40s linear infinite}
+.skills-slide-track{display:flex;width:max-content;animation:skillsScroll 120s linear infinite}
 .skills-slide-group{display:flex;flex:none;gap:18px;list-style:none;margin:0;padding:0 18px 0 0}
 .skill-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:190px;min-height:150px;padding:22px;border:1px solid #65ffc035;border-radius:20px;background:radial-gradient(circle at 20% 0%,#00c26e20,transparent 65%),linear-gradient(145deg,var(--panel2),var(--panel));box-shadow:0 12px 24px #0003,inset 0 1px 0 #65ffc018;color:var(--text)}
 .skill-chip i{font-size:2.5rem;color:var(--mint);filter:drop-shadow(0 5px 12px #00c26e33)}
