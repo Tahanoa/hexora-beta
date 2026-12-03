@@ -1,5 +1,23 @@
 (async()=>{
  const $=id=>document.getElementById(id),admin=!!document.querySelector('[data-chat-admin]'),app=document.querySelector('.chat-app');
+ const viewport=window.visualViewport;
+ if(!admin&&viewport&&document.querySelector('.contact-workspace')){
+  const mobile=matchMedia('(max-width: 760px)');
+  function fitChatViewport(){
+   if(!mobile.matches||app.hidden||viewport.scale!==1){
+    document.documentElement.style.removeProperty('--chat-viewport-height');
+    return;
+   }
+   const area=$('chatMessages');
+   const nearEnd=area.scrollHeight-area.clientHeight-area.scrollTop<80;
+   document.documentElement.style.setProperty('--chat-viewport-height',Math.round(viewport.height)+'px');
+   if(nearEnd)requestAnimationFrame(()=>{area.scrollTop=area.scrollHeight;});
+  }
+  viewport.addEventListener('resize',fitChatViewport);
+  mobile.addEventListener('change',fitChatViewport);
+  new MutationObserver(fitChatViewport).observe(app,{attributes:true,attributeFilter:['hidden']});
+ }
+
  let requestedService=null;
  const requestKey='hexora-service-request';
  async function loadServiceRequest(){
