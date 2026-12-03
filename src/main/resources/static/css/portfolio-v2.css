@@ -312,13 +312,23 @@ html[dir=ltr] .hx-carousel-track>article.is-after{transform:perspective(1100px) 
 
 /* Keep the homepage carousel controls and service previews compact on phones. */
 @media (max-width: 760px) {
-  .hx-carousel .hx-carousel-track {padding-block-end: 20px; touch-action: pan-x pan-y;}
-  .hx-carousel-controls {gap: 7px;}
-  .hx-carousel-controls > button {width: 36px; height: 36px; background: transparent; box-shadow: none; font-size: .75rem;}
-  .hx-dots {gap: 5px;}
-  .hx-dots button {width: 6px; height: 6px;}
-  .hx-dots button.active {width: 14px; box-shadow: none;}
-  .hx-position {min-width: 32px; font-size: .7rem;}
+  .hx-carousel .hx-carousel-track {padding-block-end: 16px;}
+  .hx-carousel .hx-carousel-controls {gap: 6px;}
+  .hx-carousel .hx-carousel-controls > button {
+    width: 36px; height: 36px; min-height: 36px; padding: 0;
+    background: transparent; box-shadow: none; font-size: .75rem;
+  }
+  .hx-carousel .hx-dots {gap: 0;}
+  .hx-carousel .hx-dots > button,
+  .hx-carousel .hx-dots > button.active {
+    display: grid; place-items: center; width: 16px; height: 34px; min-height: 34px;
+    padding: 0; border: 0; background: transparent; box-shadow: none;
+  }
+  .hx-carousel .hx-dots > button::after {
+    content: ""; width: 5px; height: 5px; border-radius: 99px; background: #547368;
+  }
+  .hx-carousel .hx-dots > button.active::after {width: 12px; background: var(--green);}
+  .hx-carousel .hx-position {min-width: 30px; font-size: .68rem;}
   .hx-svc-home-list {gap: 15px;}
   #services .hx-svc-home-list .hx-svc-card-copy {padding: 15px;}
   #services .hx-svc-home-list .hx-svc-card-copy > p {
@@ -327,13 +337,15 @@ html[dir=ltr] .hx-carousel-track>article.is-after{transform:perspective(1100px) 
     -webkit-line-clamp: 2;
     overflow: hidden;
   }
-  #services .hx-svc-home-list .hx-svc-cover {aspect-ratio: 3 / 1;}
   body.sv-page .sv-hero {gap: 20px; padding-block-end: 24px;}
   body.sv-page .sv-hero h1 {font-size: clamp(38px, 12vw, 54px);}
   body.sv-page .sv-build {display: none;}
   body.sv-page .sv-catalog {padding-top: 18px;}
   body.sv-page .sv-service {gap: 12px; padding-block: 20px;}
-  body.sv-page .sv-service-cover img {height: clamp(116px, 25vw, 165px);}
+  body.sv-page .sv-service .sv-description {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    overflow: hidden; line-height: 1.85; margin-block-end: 12px;
+  }
   body.sv-page .sv-service .sv-outputs {display: none;}
   body.sv-page .sv-service-name h3 {font-size: 20px;}
   body.sv-page .sv-next {margin-top: 24px; padding: 18px;}
@@ -347,7 +359,7 @@ html[dir=ltr] .hx-carousel-track>article.is-after{transform:perspective(1100px) 
 }
 @media (max-width: 760px), (pointer: coarse) {
   .hx-hero .hx-stage {touch-action: pan-y pinch-zoom;}
-  .hx-hero .hx-stage :is(.hx-particles, .hx-highlight) {display: none;}
+  .hx-hero .hx-stage .hx-highlight {display: none;}
   .hx-hero .hx-stage :is(.hx-glow, .hx-orbit-second, .hx-float, .hx-solid) {animation: none;}
   .hx-hero .hx-stage .hx-solid {transform: rotateY(-12deg) rotateX(2deg);}
 }
