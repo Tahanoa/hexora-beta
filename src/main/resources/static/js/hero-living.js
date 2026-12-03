@@ -7,6 +7,7 @@
   const tilt = hero.querySelector('.hx-tilt');
   const solid = hero.querySelector('.hx-solid');
   const canvas = hero.querySelector('.hx-particles');
+  const lightweight = matchMedia('(max-width: 760px), (pointer: coarse)');
   const context = canvas.getContext('2d');
   const toggle = hero.querySelector('.hx-motion');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,6 +54,7 @@
   }
 
   function resize() {
+    if (lightweight.matches) return;
     const rect = stage.getBoundingClientRect();
     width = rect.width;
     height = rect.height;
@@ -69,7 +71,7 @@
   }
 
   function start() {
-    if (context && motion && visible && !document.hidden && !frame) {
+    if (context && !lightweight.matches && motion && visible && !document.hidden && !frame) {
       lastTime = 0;
       frame = requestAnimationFrame(draw);
     }
@@ -77,7 +79,7 @@
 
   function draw(time) {
     frame = 0;
-    if (!motion || !visible || document.hidden || !context) return;
+    if (lightweight.matches || !motion || !visible || document.hidden || !context) return;
     if (!lastTime || time - lastTime >= 30) {
       const delta = lastTime ? Math.min((time - lastTime) / 33, 2) : 1;
       lastTime = time;
@@ -162,6 +164,7 @@
     if (visible) start(); else stop();
   }, { threshold: 0 }).observe(stage);
   new ResizeObserver(() => { resize(); start(); }).observe(stage);
+  lightweight.addEventListener('change', () => { resize(); start(); });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       stop();
